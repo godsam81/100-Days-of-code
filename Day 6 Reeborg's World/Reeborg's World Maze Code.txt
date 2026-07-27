@@ -1,0 +1,31 @@
+think(100)
+def turn_right():
+    turn_left()
+    turn_left()
+    turn_left()
+    
+def turn_right_move():
+    turn_right()
+    move()
+
+turned_right_7 = 7
+while not at_goal():
+    if turned_right_7 > 0:
+        if not wall_on_right():
+            turn_right_move()
+            turned_right_7 -= 1 
+        elif front_is_clear():
+            move()
+            turned_right_7 += 1
+        else:
+            turn_left()
+            turned_right_7 += 1
+    elif front_is_clear():
+       move()
+       turned_right_7 += 1
+    else:
+        turn_left()
+        turned_right_7 += 1
+        if front_is_clear():
+            move()
+            turned_right_7 += 1
